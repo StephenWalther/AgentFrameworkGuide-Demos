@@ -1,0 +1,4 @@
+.venv/
+/.env
+/support-checkpoints.sqlite3*
+__pycache__/

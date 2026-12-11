@@ -1,0 +1,26 @@
+{
+  "description": "Synthetic, fictional order-support teaching data. No real customers or commerce.",
+  "scenario_date": "2026-06-10",
+  "scenarios": {
+    "status": {"customer_id": "customer-morgan", "message": "Where's my order?"},
+    "replacement": {"customer_id": "customer-riley", "message": "My headphones arrived broken. Can you replace them before Friday?"}
+  },
+  "orders": {
+    "ORD-1001": {
+      "customer_id": "customer-morgan", "item": "Nimbus headphones", "sku": "HP-BLACK",
+      "status": "in_transit", "delivery_date": "2026-06-11",
+      "replacement_eligible": false, "eligibility_reason": "The order has not been delivered."
+    },
+    "ORD-2002": {
+      "customer_id": "customer-riley", "item": "Nimbus headphones", "sku": "HP-BLACK",
+      "status": "delivered", "delivery_date": "2026-06-08",
+      "replacement_eligible": true, "eligibility_reason": "Delivered within the 30-day damaged-item replacement window."
+    }
+  },
+  "replacement_options": {
+    "HP-BLACK": [
+      {"option_id": "express-black", "sku": "HP-BLACK", "item": "Nimbus headphones", "stock": 4, "shipping": "express", "delivery_date": "2026-06-11", "cost": 0},
+      {"option_id": "standard-black", "sku": "HP-BLACK", "item": "Nimbus headphones", "stock": 4, "shipping": "standard", "delivery_date": "2026-06-15", "cost": 0}
+    ]
+  }
+}
