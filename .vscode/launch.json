@@ -1,0 +1,54 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Order support: status",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "order_support.main",
+      "python": "${workspaceFolder}/langgraph/.venv/bin/python",
+      "cwd": "${workspaceFolder}/langgraph",
+      "console": "integratedTerminal",
+      "args": ["start", "--scenario", "status"]
+    },
+    {
+      "name": "Order support: replacement",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "order_support.main",
+      "python": "${workspaceFolder}/langgraph/.venv/bin/python",
+      "cwd": "${workspaceFolder}/langgraph",
+      "console": "integratedTerminal",
+      "args": ["start", "--scenario", "replacement"]
+    },
+    {
+      "name": "Order support: approve or reject",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "order_support.main",
+      "python": "${workspaceFolder}/langgraph/.venv/bin/python",
+      "cwd": "${workspaceFolder}/langgraph",
+      "console": "integratedTerminal",
+      "args": [
+        "resume",
+        "--conversation-id",
+        "${input:conversationId}",
+        "--decision",
+        "${input:decision}"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "conversationId",
+      "type": "promptString",
+      "description": "Paste the Conversation ID printed by the paused demo"
+    },
+    {
+      "id": "decision",
+      "type": "pickString",
+      "description": "Approve or reject the displayed replacement proposal",
+      "options": ["approve", "reject"]
+    }
+  ]
+}
